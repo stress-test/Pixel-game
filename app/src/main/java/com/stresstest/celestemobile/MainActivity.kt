@@ -45,7 +45,7 @@ private class PlatformerView(activity: Activity) : View(activity) {
         c.save();c.translate(-camera,0f)
         for(i in 0..7){val x=i*180f;paint.color=0xff263c65.toInt();val path=android.graphics.Path();path.moveTo(x,450f);path.lineTo(x+90f,210f+(i%3)*35f);path.lineTo(x+180f,450f);path.close();c.drawPath(path,paint)}
         platforms.forEach{fill(c,it,0xff5b638f.toInt());fill(c,RectF(it.left,it.top,it.right,it.top+6),0xffa5b6d8.toInt())}
-        spikes.forEach{r->paint.color=0xffff6b83.toInt();val path=android.graphics.Path();path.moveTo(r.left,r.bottom);path.lineTo(r.centerX,r.top);path.lineTo(r.right,r.bottom);path.close();c.drawPath(path,paint)}
+        spikes.forEach{r->paint.color=0xffff6b83.toInt();val path=android.graphics.Path();path.moveTo(r.left,r.bottom);path.lineTo(r.centerX(),r.top);path.lineTo(r.right,r.bottom);path.close();c.drawPath(path,paint)}
         fill(c,RectF(575f,385f,581f,450f),0xffe7e9ff.toInt());fill(c,RectF(581f,386f,620f,414f),0xff65e6c2.toInt())
         fill(c,RectF(1030f,350f,1038f,450f),0xffffe18a.toInt());fill(c,RectF(1038f,350f,1080f,378f),0xffff6b83.toInt())
         fill(c,player,0xfff3d6bd.toInt(),4f);fill(c,RectF(player.left+2,player.top+7,player.right-2,player.top+12),0xff25243d.toInt())
@@ -66,8 +66,8 @@ private class PlatformerView(activity: Activity) : View(activity) {
         for(pl in platforms)if(player.right>pl.left&&player.left<pl.right&&oldBottom<=pl.top+8&&player.bottom>=pl.top&&vy>=0){player.offset(0f,pl.top-player.bottom);vy=0f;grounded=true;jumps=0;dashReady=true}
         if(player.top>600f||spikes.any{player.right>it.left+8&&player.left<it.right-8&&player.bottom>it.top+5&&player.top<it.bottom})respawn()
         if(player.left<0){player.offset(-player.left,0f);vx=0f};if(player.right>1100f)won=true
-        if(player.centerX>600f&&checkpoint<620f)checkpoint=600f
-        camera=max(0f,min(140f,player.centerX-400f))
+        if(player.centerX()>600f&&checkpoint<620f)checkpoint=600f
+        camera=max(0f,min(140f,player.centerX()-400f))
     }
     private fun respawn(){player.set(checkpoint,390f,checkpoint+24f,426f);vx=0f;vy=0f;jumps=0;dashReady=true;dashing=0;deaths++}
     private fun drawControls(c:Canvas){
